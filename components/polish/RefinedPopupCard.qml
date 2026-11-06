@@ -7,7 +7,7 @@ import qs.Ui
 
 PopupWindow {
   id: root
-  property real surfaceOpacity: 0.94
+  property real surfaceOpacity: 0.68
 
   required property Item anchorItem
   required property QtObject bar
@@ -165,7 +165,7 @@ PopupWindow {
     id: card
     objectName: "refined-popup-surface"
     anchors.fill: parent
-    color: Qt.rgba(OmarchyPalette.Color.background.r, OmarchyPalette.Color.background.g, OmarchyPalette.Color.background.b, root.surfaceOpacity)
+    color: Qt.rgba(0.0, 0.0, 0.0, root.surfaceOpacity)
     borderSpec: (root.borderSpec && root.borderSpec.type !== "none") ? root.borderSpec : Border.surfaceSpec("popups", "border", Theme.borderSubtle, 1)
     padding: root.padding
     radius: Theme.radiusLarge
