@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0] - 2026-12-14
+
+- **Sonora & Spotify MPRIS Priority Fallback**: Updated `cards/AudioCard.qml` and `services/MediaTrackingService.qml` so when all media players are paused, selection prioritizes `Sonora` before `Spotify` before other non-dummy MPRIS players (while still preferring actively playing or uncorked audio streams first).
+- **Audiophile DSP Telemetry & Vector Icons**: Added audiophile DSP preset/sink/bitrate telemetry pills in `AudioCard.qml`, measurement coverage telemetry across `ComputeCard.qml`, `FanCard.qml`, `StorageCard.qml`, and `WeatherCard.qml`, and bundled vector `system-pulse` SVG icons.
+- **Native 48 kHz Spectrum Sampling & Glass Polish**: Updated `services/audio-spectrum.c` to native 48 kHz / 800-sample frames (60 FPS without resampling), removed duplicate cloud sync bar indicators from `BarWidget.qml`, and standardized `RefinedKeyboardPanel.qml` / `RefinedPopupCard.qml` to the universal 68% black glass backdrop.
+
 ## [1.2.0] - 2026-11-02
 
 - Add accessible compact tabs and bounded directional page reveals with reduced-motion/closed-state guards.

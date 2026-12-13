@@ -32,10 +32,17 @@ Item {
         var p = Mpris.players.values[i];
         if (p && !isWallpaperOrDummy(p) && p.isPlaying) return p;
       }
+      var fallback = null;
+      var spotifyFallback = null;
       for (var j = 0; j < Mpris.players.values.length; j++) {
         var p2 = Mpris.players.values[j];
-        if (p2 && !isWallpaperOrDummy(p2)) return p2;
+        if (!p2 || isWallpaperOrDummy(p2)) continue;
+        var pId = String(p2.dbusName || p2.desktopEntry || p2.identity || "").toLowerCase();
+        if (pId.indexOf("sonora") !== -1) return p2;
+        if (!spotifyFallback && pId.indexOf("spotify") !== -1) spotifyFallback = p2;
+        if (!fallback) fallback = p2;
       }
+      return spotifyFallback || fallback;
     }
     return null;
   }

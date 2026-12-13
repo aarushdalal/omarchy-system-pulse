@@ -12,8 +12,8 @@
 #include <pulse/simple.h>
 #include <pulse/error.h>
 
-#define CHUNK_SIZE 368
-#define SAMPLE_RATE 22050
+#define CHUNK_SIZE 800
+#define SAMPLE_RATE 48000
 #define NUM_BANDS 18
 
 typedef struct {

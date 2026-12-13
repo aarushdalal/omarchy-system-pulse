@@ -110,12 +110,18 @@ Item {
       if (p2 && !isWallpaperOrDummy(p2) && hasStreamForPlayer(p2)) return p2
     }
 
-    // 3. Fallback: any non-dummy player
+    // 3. Fallback when all are paused: prioritize Sonora > Spotify > any non-dummy player
+    var fallback = null
+    var spotifyFallback = null
     for (var k = 0; k < vals.length; k++) {
       var p3 = vals[k]
-      if (p3 && !isWallpaperOrDummy(p3)) return p3
+      if (!p3 || isWallpaperOrDummy(p3)) continue
+      var pId = String(p3.dbusName || p3.desktopEntry || p3.identity || "").toLowerCase()
+      if (pId.indexOf("sonora") !== -1) return p3
+      if (!spotifyFallback && pId.indexOf("spotify") !== -1) spotifyFallback = p3
+      if (!fallback) fallback = p3
     }
-    return null
+    return spotifyFallback || fallback
   }
 
   readonly property bool isBrowserPlayer: {
