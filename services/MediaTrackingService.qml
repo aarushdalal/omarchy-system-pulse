@@ -244,7 +244,7 @@ Item {
 
   Timer {
     interval: 1000
-    running: true
+    running: root.isBrowserPlayer || root.hasBrowserAudioStream || root.hasPlaybackStream
     repeat: true
     onTriggered: root.updateBrowserMediaInfo()
   }

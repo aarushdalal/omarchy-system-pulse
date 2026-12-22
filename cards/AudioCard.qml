@@ -83,12 +83,15 @@ Item {
   }
   readonly property real lengthSec: rawLength > 10000 ? Math.floor(rawLength / 1000000) : rawLength
 
-  property real localPositionSec: 0
+  property real localPositionSec: (root.mediaService && root.mediaService.localPositionSec !== undefined)
+    ? root.mediaService.localPositionSec
+    : 0
 
   onActivePlayerChanged: syncPosition()
 
   Connections {
     target: root.activePlayer
+    enabled: !root.mediaService
     function onPositionChanged() { root.syncPosition() }
     function onPlaybackStateChanged() { root.syncPosition() }
     function onIsPlayingChanged() { root.syncPosition() }
@@ -96,6 +99,10 @@ Item {
   }
 
   function syncPosition() {
+    if (root.mediaService && root.mediaService.localPositionSec !== undefined) {
+      root.localPositionSec = root.mediaService.localPositionSec
+      return
+    }
     if (!activePlayer) {
       root.localPositionSec = 0
       return
@@ -104,13 +111,13 @@ Item {
     root.localPositionSec = pos > 10000 ? (pos / 1000000.0) : pos
   }
 
+  // Deduplicated: MediaTrackingService owns the single 500ms playback position timer.
+  // Only poll locally when running standalone without mediaService and visibly playing.
   Timer {
     interval: 500
-    running: root.isPlaying
+    running: !root.mediaService && root.visible && root.isPlaying
     repeat: true
-    onTriggered: {
-      root.syncPosition()
-    }
+    onTriggered: root.syncPosition()
   }
 
   readonly property real progressFraction: (lengthSec > 0) ? Math.min(1.0, Math.max(0.0, localPositionSec / lengthSec)) : 0.0

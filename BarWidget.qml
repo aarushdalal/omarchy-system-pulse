@@ -23,12 +23,21 @@ BarWidget {
 
   property date currentDate: new Date()
 
+  // Clock only renders "ddd, d MMM" and "HH:mm" (no seconds); align to minute boundary
+  // instead of waking every 1000ms (60x fewer CPU wakeups on battery).
   Timer {
-    interval: 1000
+    id: minuteClockTimer
+    repeat: false
     running: true
-    repeat: true
+    interval: {
+      var now = new Date()
+      return Math.max(250, (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50)
+    }
     onTriggered: {
-      root.currentDate = new Date()
+      var now = new Date()
+      root.currentDate = now
+      interval = Math.max(250, (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50)
+      restart()
     }
   }
 
